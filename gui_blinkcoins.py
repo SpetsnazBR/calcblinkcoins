@@ -1,39 +1,59 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
+import os
+import sys
 
 class BlinkcoinsGUI:
     def __init__(self, root):
         self.root = root
         self.root.title("Blinkcoins Conversor")
-        self.root.geometry("400x350")
+        self.root.geometry("400x380")
         self.root.resizable(False, False)
         
+        # Versão do software
+        self.version = "v1.1.0"
         
+        # Cores customizadas
         self.bg_color = "#f0f2f5"
         self.accent_color = "#1a73e8"
         self.text_color = "#202124"
+        self.footer_text_color = "#5f6368"
         
         self.root.configure(bg=self.bg_color)
         
+        # Configurar ícone
+        self.setup_icon()
+        
+        # Taxa de conversão
         self._ref_blink = 3000
         self._ref_real = 120.00
         self.taxa = self._ref_real / self._ref_blink
         
         self.setup_ui()
         
+    def setup_icon(self):
+        try:
+            icon_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "blinkcoins.ico")
+            if os.path.exists(icon_path):
+                self.root.iconbitmap(icon_path)
+        except Exception:
+            pass
+
     def setup_ui(self):        
+        # Header
         header_frame = tk.Frame(self.root, bg=self.accent_color, height=80)
         header_frame.pack(fill="x")
         
         title_label = tk.Label(
             header_frame, 
-            text="Blinkcoins to BRL", 
+            text="Blinkcoins para Reais (R$)", 
             font=("Segoe UI", 18, "bold"), 
             bg=self.accent_color, 
             fg="white"
         )
         title_label.pack(pady=20)
                 
+        # Centro do conteúdo
         content_frame = tk.Frame(self.root, bg=self.bg_color, padx=30, pady=20)
         content_frame.pack(fill="both", expand=True)
                 
@@ -60,7 +80,7 @@ class BlinkcoinsGUI:
         self.entry_blink.focus_set()
         self.entry_blink.bind("<Return>", lambda e: self.converter())
         
-        
+        # Estilo do Botão
         style = ttk.Style()
         style.configure("Accent.TButton", font=("Segoe UI", 10, "bold"))
         
@@ -81,6 +101,28 @@ class BlinkcoinsGUI:
         )
         self.result_label.pack(pady=20)
         
+        # Footer
+        footer_frame = tk.Frame(self.root, bg=self.bg_color, padx=10, pady=5)
+        footer_frame.pack(fill="x", side="bottom")
+        
+        version_label = tk.Label(
+            footer_frame, 
+            text=self.version, 
+            font=("Segoe UI", 8), 
+            bg=self.bg_color, 
+            fg=self.footer_text_color
+        )
+        version_label.pack(side="left")
+        
+        credit_label = tk.Label(
+            footer_frame, 
+            text="Desenvolvido por @SpetsnazBR", 
+            font=("Segoe UI", 8), 
+            bg=self.bg_color, 
+            fg=self.footer_text_color
+        )
+        credit_label.pack(side="right")
+        
     def converter(self):
         try:
             valor_texto = self.entry_blink.get().replace(",", ".")
@@ -99,3 +141,4 @@ if __name__ == "__main__":
     root = tk.Tk()
     app = BlinkcoinsGUI(root)
     root.mainloop()
+
