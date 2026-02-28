@@ -1,4 +1,4 @@
-('C:\\Users\\Spetsnaz\\Desktop\\Blinkcoins\\build\\gui_blinkcoins\\gui_blinkcoins.pkg',
+('C:\\Users\\Spetsnaz\\Desktop\\Blinkcoins\\build\\gui_blinkcoins\\blinkcoin.pkg',
  {'BINARY': True,
   'DATA': True,
   'EXECUTABLE': True,
